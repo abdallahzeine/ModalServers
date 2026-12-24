@@ -49,7 +49,7 @@
           </div>
           {#if !a.version}
             <p>MServer uses Modal's command line tool. Install it with Python, then check again.</p>
-            <pre class="rounded-box bg-neutral p-4 font-mono text-sm text-neutral-content">pip install modal</pre>
+            <pre class="rounded-box bg-neutral p-4 font-mono text-sm text-neutral-content">python -m pip install modal</pre>
             <div class="card-actions"><button class="btn" disabled={busy !== ''} onclick={() => run('check', async () => {})}>Check again</button></div>
           {:else}
             {#if a.profiles.length}

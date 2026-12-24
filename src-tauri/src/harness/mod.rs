@@ -113,7 +113,7 @@ pub async fn list() -> Vec<Installed> {
 }
 
 /// A program's full path. Also looks where installers put programs: PATH only changes for programs started later.
-fn find(program: &str) -> Option<PathBuf> {
+pub fn find(program: &str) -> Option<PathBuf> {
     let var = |name: &str| std::env::var_os(name).map(PathBuf::from);
     let home = var(if cfg!(windows) { "USERPROFILE" } else { "HOME" }).unwrap_or_default();
     let mut folders: Vec<PathBuf> = std::env::var_os("PATH").map(|p| std::env::split_paths(&p).collect()).unwrap_or_default();

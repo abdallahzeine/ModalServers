@@ -1,6 +1,6 @@
 [package]
 name = "mserver"
-version = "0.1.0"
+version = "1.0.0"
 description = "Run Hugging Face GGUF models with llama.cpp on Modal"
 edition = "2024"
 
@@ -24,6 +24,11 @@ regex = "1"
 tempfile = "3"
 shlex = "1"
 keyring = { version = "3", features = ["windows-native", "apple-native"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
 
 [profile.dev]
 debug = "line-tables-only"

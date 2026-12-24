@@ -21,26 +21,22 @@ A Windows desktop app that runs GGUF models from Hugging Face with [llama.cpp](h
 | ![Stretch the context, watch the memory](docs/store/4-context.png) | ![Turn on MTP with one click](docs/store/5-mtp.png) |
 | ![Test it and see the real speed](docs/store/6-playground.png) | ![Put your model inside a coding agent](docs/store/7-agents.png) |
 
-## Run it
+## Install
 
-There is no installer yet, so you run MServer from its source code. You need:
+You need Windows 11 and a [Modal](https://modal.com) account. Windows 10 should work too, but hasn't been tested.
 
-- Windows 11. Windows 10 should work too, but hasn't been tested.
-- [Node.js](https://nodejs.org) 24 or newer
-- [Rust](https://rustup.rs) and the [Microsoft C++ Build Tools](https://v2.tauri.app/start/prerequisites/#windows)
-- [Python](https://www.python.org) 3.10 to 3.15, for Modal's command line tool
-- A [Modal](https://modal.com) account
+1. Install [Python](https://www.python.org/downloads/) 3.10 to 3.15. If its installer offers **Add python.exe to PATH**, select it.
+2. Open a terminal and install Modal's command line tool, which MServer uses:
 
-Download or clone this repository, open a terminal in its folder, and run:
+   ```powershell
+   python -m pip install modal
+   ```
 
-```powershell
-python -m venv .venv
-.venv\Scripts\python -m pip install modal
-npm install
-npm run app
-```
+3. Download the installer, `MServer_1.0.0_x64-setup.exe`, from the [latest release](https://github.com/abdallahzeine/ModalServers/releases/latest) and run it. It doesn't need administrator rights.
 
-The first start compiles the app, which takes a few minutes. If you already have the `modal` command, you can skip the first two lines.
+The release also has `MServer_1.0.0_x64-portable.exe`, which runs without installing.
+
+The files aren't signed, so Windows may say that it protected your PC. To continue, select **More info**, then **Run anyway**.
 
 ## Deploy your first model
 
@@ -79,6 +75,15 @@ The app is built with [Tauri 2](https://v2.tauri.app), Rust, [Svelte 5](https://
 | `src-tauri/src/config.rs` | Server settings, memory and speed estimates |
 | `src-tauri/src/harness/` | One file per coding agent |
 | `src-tauri/templates/modal_server.py` | The Modal script each deploy fills in |
+
+To run MServer from its source code, you need [Node.js](https://nodejs.org) 24 or newer, [Rust](https://rustup.rs), the [Microsoft C++ Build Tools](https://v2.tauri.app/start/prerequisites/#windows), and Python with `modal` as above. Then run this in the repository's folder. The first start takes a few minutes.
+
+```powershell
+npm install
+npm run app
+```
+
+Build the installer with `npm run tauri build`. It ends up in `src-tauri/target/release/bundle/nsis`.
 
 Run the tests with:
 

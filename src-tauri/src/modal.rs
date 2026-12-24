@@ -37,7 +37,8 @@ pub struct App {
     pub created: String,
 }
 
-/// Modal from a virtual environment in or above the working directory, else the one on PATH.
+/// Modal from a virtual environment in or above the working directory, else the one on PATH, else Python's: some
+/// Python installers don't add the folder with `modal` to PATH.
 fn program() -> Command {
     let (python, package) = if cfg!(windows) {
         (".venv/Scripts/python.exe", ".venv/Lib/site-packages/modal")
@@ -47,15 +48,17 @@ fn program() -> Command {
     let folder = std::env::current_dir().ok().and_then(|dir| {
         dir.ancestors().take(3).find(|d| d.join(python).is_file() && d.join(package).exists()).map(Path::to_path_buf)
     });
-    match folder {
-        // Not the venv's own modal.exe: that launcher breaks when the folder is moved.
-        Some(folder) => {
-            let mut command = Command::new(folder.join(python));
-            command.args(["-m", "modal"]);
-            command
-        }
-        None => Command::new("modal"),
-    }
+    // Not the venv's own modal.exe: that launcher breaks when the folder is moved.
+    let python = match folder {
+        Some(folder) => folder.join(python),
+        None => match crate::harness::find("modal") {
+            Some(modal) => return Command::new(modal),
+            None => "python".into(),
+        },
+    };
+    let mut command = Command::new(python);
+    command.args(["-m", "modal"]);
+    command
 }
 
 pub fn command(profile: &str, args: &[&str]) -> Command {
@@ -80,7 +83,7 @@ pub fn command(profile: &str, args: &[&str]) -> Command {
 
 pub fn start(command: &mut Command) -> Result<Child, String> {
     command.spawn().map_err(|e| match e.kind() {
-        std::io::ErrorKind::NotFound => "The Modal CLI isn't installed. Run: pip install modal".into(),
+        std::io::ErrorKind::NotFound => "The Modal CLI isn't installed. Run: python -m pip install modal".into(),
         _ => format!("Can't start the Modal CLI: {e}"),
     })
 }
