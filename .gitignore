@@ -1,0 +1,17 @@
+# Packages and build output
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+.venv/
+__pycache__/
+
+# Local files
+.env*
+*.log
+.agents/
+
+# The Python version from before this app
+/mserver.py
+/modal_server.template.py
+/mserver_gui_state.json
