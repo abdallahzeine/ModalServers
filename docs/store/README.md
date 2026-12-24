@@ -1,6 +1,6 @@
-# Microsoft Store pictures
+# Pictures
 
-Eight PNG files of 3840 × 2160 pixels for the screenshot carousel. Upload them in this order. The captions fit the Store's limit of 200 characters.
+Eight PNG files of 3840 × 2160 pixels for the README and the Microsoft Store carousel. For the Store, upload them in this order. The captions fit the Store's limit of 200 characters.
 
 | File | Caption |
 |---|---|

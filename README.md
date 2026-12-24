@@ -2,7 +2,7 @@
 
 A Windows desktop app that runs GGUF models from Hugging Face with [llama.cpp](https://github.com/ggml-org/llama.cpp) on [Modal](https://modal.com)'s cloud GPUs. Pick a model, see which GPU it fits on, deploy it, then chat with it or use it in a coding agent.
 
-![Configuring a model: every GPU with its memory use and estimated speed](docs/screenshots/1-configure.png)
+![Run open models on cloud GPUs: the MServer window with every GPU, its memory use and estimated speed](docs/store/1-run-models.png)
 
 ## What it does
 
@@ -17,9 +17,9 @@ A Windows desktop app that runs GGUF models from Hugging Face with [llama.cpp](h
 
 | | |
 |---|---|
-| ![Searching for models](docs/screenshots/2-models.png) | ![Setting the context size](docs/screenshots/3-context.png) |
-| ![Choosing an MTP file](docs/screenshots/4-mtp.png) | ![Testing a model in the playground](docs/screenshots/5-playground.png) |
-| ![The list of servers](docs/screenshots/6-servers.png) | ![Opening a model in a coding agent](docs/screenshots/7-agents.png) |
+| ![See which files fit your GPU](docs/store/2-files-that-fit.png) | ![Compare 11 GPUs before you deploy](docs/store/3-compare-gpus.png) |
+| ![Stretch the context, watch the memory](docs/store/4-context.png) | ![Turn on MTP with one click](docs/store/5-mtp.png) |
+| ![Test it and see the real speed](docs/store/6-playground.png) | ![Put your model inside a coding agent](docs/store/7-agents.png) |
 
 ## Run it
 
@@ -50,6 +50,8 @@ The first start compiles the app, which takes a few minutes. If you already have
 4. In **Playground**, send a message. The first one takes several minutes, because the server has to start and download the model.
 
 ## What it costs
+
+![Servers sleep when idle and wake on request](docs/store/8-servers.png)
 
 MServer adds no costs of its own, but Modal bills you for its GPUs:
 
